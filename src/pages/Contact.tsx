@@ -14,7 +14,10 @@ const FORM_SUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${CONTACT_RECEIVER_EMAI
 const Contact = () => {
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isSubmitted, setIsSubmitted] = useState(false);
+  const [submissionStatus, setSubmissionStatus] = useState<{
+    type: "success" | "error";
+    message: string;
+  } | null>(null);
   const socialLinks = [
     { label: "LinkedIn", href: "https://www.linkedin.com/in/muhammadrizwan-861201285/", icon: Linkedin },
     { label: "GitHub", href: "https://github.com/M-Rizwan-Razzaq", icon: Github },
@@ -29,18 +32,26 @@ const Contact = () => {
 
     const form = event.currentTarget;
     const formData = new FormData(form);
-    const senderEmail = String(formData.get("email") || "").trim();
-    const subject = String(formData.get("subject") || "Project inquiry").trim();
-    const payload = Object.fromEntries(formData.entries());
+    setSubmissionStatus(null);
+
+    const payload = Object.fromEntries(
+      Array.from(formData, ([key, value]) => [key, String(value).trim()]),
+    );
+    const blankField = ["name", "email", "subject", "message"].find((field) => !payload[field]);
+    if (blankField) {
+      setSubmissionStatus({ type: "error", message: `Please enter your ${blankField}.` });
+      (form.elements.namedItem(blankField) as HTMLElement | null)?.focus();
+      return;
+    }
+
     Object.assign(payload, {
-      _subject: `Portfolio contact: ${subject}`,
-      _replyto: senderEmail,
+      _subject: `Portfolio contact: ${payload.subject}`,
+      _replyto: payload.email,
       _template: "table",
       _url: window.location.href,
     });
 
     setIsSubmitting(true);
-    setIsSubmitted(false);
 
     try {
       const response = await fetch(FORM_SUBMIT_ENDPOINT, {
@@ -53,20 +64,25 @@ const Contact = () => {
       });
 
       const result = await response.json().catch(() => null);
+      const providerMessage = typeof result?.message === "string" ? result.message : "";
+      if (/needs activation|activate form/i.test(providerMessage)) {
+        setSubmissionStatus({
+          type: "error",
+          message: "The contact form is awaiting activation. You can reach me directly by email.",
+        });
+        return;
+      }
       if (!response.ok || !result || !(result.success === true || result.success === "true")) {
-        throw new Error(result?.message || "The email service rejected the submission.");
+        throw new Error("The email service rejected the submission.");
       }
 
-      setIsSubmitted(true);
+      setSubmissionStatus({ type: "success", message: "Your message has been sent successfully." });
       form.reset();
       toast({ title: "Message sent!", description: "Thank you for reaching out. I'll get back to you soon." });
-    } catch (error) {
-      toast({
-        title: "Submission failed",
-        description: error instanceof Error && error.message !== "Failed to fetch"
-          ? `Message could not be sent: ${error.message}`
-          : "Message nahi bheji ja saki. Dobara try karein ya direct email karein.",
-        variant: "destructive",
+    } catch {
+      setSubmissionStatus({
+        type: "error",
+        message: "Your message could not be sent. Please try again or email me directly.",
       });
     } finally {
       setIsSubmitting(false);
@@ -89,7 +105,9 @@ const Contact = () => {
               <AnimatedCard>
                 <Mail className="text-primary mb-3" size={24} />
                 <h4 className="font-display font-semibold">Email</h4>
-                <p className="text-sm text-muted-foreground mt-1 break-all">muhammad.rizwan.razzaq56@gmail.com</p>
+                <a className="text-sm text-muted-foreground mt-1 break-all hover:underline" href={`mailto:${CONTACT_RECEIVER_EMAIL}`}>
+                  {CONTACT_RECEIVER_EMAIL}
+                </a>
               </AnimatedCard>
               <AnimatedCard delay={0.1}>
                 <MapPin className="text-secondary mb-3" size={24} />
@@ -128,21 +146,23 @@ const Contact = () => {
               <form onSubmit={handleSubmit} className="glass-card p-6 sm:p-8 space-y-5 sm:space-y-6">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="text-sm font-medium mb-2 block">Name</label>
+                    <label htmlFor="name" className="text-sm font-medium mb-2 block">Name</label>
                     <Input
                       id="name"
                       name="name"
+                      autoComplete="name"
                       placeholder="Your name"
                       required
                       className="bg-background/50 border-border/50"
                     />
                   </div>
                   <div>
-                    <label className="text-sm font-medium mb-2 block">Email</label>
+                    <label htmlFor="email" className="text-sm font-medium mb-2 block">Email</label>
                     <Input
                       id="email"
                       name="email"
                       type="email"
+                      autoComplete="email"
                       placeholder="your@email.com"
                       required
                       className="bg-background/50 border-border/50"
@@ -150,16 +170,18 @@ const Contact = () => {
                   </div>
                 </div>
                 <div>
-                  <label className="text-sm font-medium mb-2 block">Phone</label>
+                  <label htmlFor="phone" className="text-sm font-medium mb-2 block">Phone (optional)</label>
                   <Input
                     id="phone"
                     name="phone"
+                    type="tel"
+                    autoComplete="tel"
                     placeholder="+92 300 1234567"
                     className="bg-background/50 border-border/50"
                   />
                 </div>
                 <div>
-                  <label className="text-sm font-medium mb-2 block">Subject</label>
+                  <label htmlFor="subject" className="text-sm font-medium mb-2 block">Subject</label>
                   <Input
                     id="subject"
                     name="subject"
@@ -169,7 +191,7 @@ const Contact = () => {
                   />
                 </div>
                 <div>
-                  <label className="text-sm font-medium mb-2 block">Message</label>
+                  <label htmlFor="message" className="text-sm font-medium mb-2 block">Message</label>
                   <Textarea
                     id="message"
                     name="message"
@@ -182,8 +204,13 @@ const Contact = () => {
                 <Button variant="accent" size="lg" type="submit" className="w-full" disabled={isSubmitting}>
                   {isSubmitting ? "Sending..." : <>Send Message <Send className="ml-1" size={16} /></>}
                 </Button>
-                {isSubmitted && (
-                  <p className="text-sm text-center text-muted-foreground">Your message has been sent successfully.</p>
+                {submissionStatus && (
+                  <p
+                    role={submissionStatus.type === "error" ? "alert" : "status"}
+                    className={`text-sm text-center ${submissionStatus.type === "error" ? "text-destructive" : "text-muted-foreground"}`}
+                  >
+                    {submissionStatus.message}
+                  </p>
                 )}
               </form>
             </motion.div>

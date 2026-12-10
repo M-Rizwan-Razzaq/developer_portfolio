@@ -19,6 +19,7 @@ const projects = [
     title: "Spotium Sales Intelligence",
     description: "Multi-tenant B2B platform for company discovery, data enrichment, and AI-assisted sales research.",
     tech: ["Angular", "NestJS", "MongoDB", "Redis", "Apollo GraphQL"],
+    live: "https://www.spotium.de/en",
     image: "/spotium.png",
   },
   {
@@ -26,16 +27,19 @@ const projects = [
     description: "Full-stack retail experience with product catalogues, category browsing, media management, and REST APIs.",
     tech: ["Next.js", "NestJS", "TypeScript", "MongoDB"],
     image: "/rizmart.jpeg",
+    live: "http://rizmart.store/",
   },
   {
     title: "DevKitly Developer Tools",
     description: "A collection of 60+ browser-based utilities for JSON, encoding, QR codes, PDFs, images, and data conversion.",
     tech: ["React", "Vite", "TypeScript", "Tailwind"],
     image: "/devkitly.jpeg",
+    live: "https://devkitly.tech/",
   },
   {
     title: "OutilSimple Productivity Tools",
     description: "French-language productivity platform with 15 online utilities, structured routes, and France-focused SEO.",
+    live: "https://www.outilsimple.com/",
     tech: ["React", "Vite", "TypeScript", "Tailwind"],
     image: "/outilsimple.jpeg",
   },
@@ -44,6 +48,7 @@ const projects = [
     description: "Custom payroll management system with API-connected workflows, MongoDB records, and verified data migration.",
     tech: ["Next.js", "TypeScript", "Node.js", "MongoDB"],
     image: "/theinsightdesk.jpeg",
+    live: "https://www.theinsightsdesk.com/",
   },
   {
     title: "Spotium Mobile App",
@@ -68,13 +73,14 @@ const projects = [
     description: "Responsive IT company showcase website with structured content, navigation, and reusable interface components.",
     tech: ["React", "Vite", "TypeScript", "Tailwind"],
     image: "/projects%20images/naqtech.jpeg",
+    live: "https://www.naqqtech.com/",
   },
   {
     title: "Agroanimal Impex",
     description: "Responsive business website presenting an international trading organization's services and information.",
     tech: ["React", "JavaScript", "Tailwind"],
     image: "/agroanimal impex",
-    live: "https://www.agroanimalimpex.com/",
+    live: "https://agroanimal-impex.vercel.app/",
     github: "https://github.com/M-Rizwan-Razzaq/Agroanimal-Impex",
   },
   {

@@ -1,6 +1,6 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 
-const site = "https://mrizwandev.vercel.app";
+const site = "https://rizwanrazzaq.vercel.app";
 const pages = [
   ["/", "Muhammad Rizwan | Full-Stack Software Engineer", "Muhammad Rizwan is a full-stack software engineer in Lahore, Pakistan, building SaaS, web, and mobile applications with Angular, React, Node.js, and NestJS."],
   ["/about", "About Muhammad Rizwan | Experience & Skills", "Explore Muhammad Rizwan’s software engineering experience, education, and technical skills across frontend, backend, databases, and mobile development."],

@@ -2,7 +2,7 @@
 
 A polished, responsive portfolio website built to present projects, services, experience, testimonials, and contact details in one clean place.
 
-**Live Demo:** [mrizwandev.vercel.app](https://mrizwandev.vercel.app/)  
+**Live Demo:** [rizwanrazzaq.vercel.app](https://rizwanrazzaq.vercel.app/)
 **Screenshots:** [View the full gallery](#screenshots)  
 **Code:** This repository
 

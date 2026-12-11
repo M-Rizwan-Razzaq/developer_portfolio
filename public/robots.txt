@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mrizwandev.vercel.app/sitemap.xml
+Sitemap: https://rizwanrazzaq.vercel.app/sitemap.xml

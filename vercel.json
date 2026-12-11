@@ -1,5 +1,7 @@
 {
-  "rewrites": [
-    { "source": "/((?!google35956975727bb8fc[.]html$).*)", "destination": "/" }
+  "routes": [
+    { "handle": "filesystem" },
+    { "src": "/(about|projects|services|blog|testimonials|contact)/?", "dest": "/$1/index.html" },
+    { "src": "/.*", "dest": "/404.html", "status": 404 }
   ]
 }

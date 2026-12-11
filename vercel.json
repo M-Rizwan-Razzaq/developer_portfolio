@@ -1,5 +1,5 @@
 {
   "rewrites": [
-    { "source": "/(.*)", "destination": "/" }
+    { "source": "/((?!google35956975727bb8fc[.]html$).*)", "destination": "/" }
   ]
 }

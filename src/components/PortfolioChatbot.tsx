@@ -54,7 +54,7 @@ const answers = [
   },
   {
     keywords: ["skill", "stack", "technology", "technologies", "programming", "language", "database"],
-    answer: "The About page lists Angular, React, Next.js, Ionic, TypeScript, JavaScript, Tailwind CSS, PrimeNG, Node.js, NestJS, Express, REST APIs, Apollo GraphQL, MongoDB, PostgreSQL, Redis, Supabase, Prisma, Git, Docker, Cloudinary, Vercel, and Render. The resume also lists Bootstrap, Mongoose, Heroku, and Xcode.",
+    answer: "The Home and About pages list Rizwan’s technical skills, including Angular, React, Next.js, Node.js, NestJS, Apollo GraphQL, PostgreSQL, Prisma, MongoDB, Redis, Ionic, Capacitor, OpenAI API integrations, Docker, Postman, and Cloudflare.",
   },
   {
     keywords: ["education", "university", "degree", "study", "student", "iub"],

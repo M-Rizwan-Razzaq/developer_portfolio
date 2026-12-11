@@ -3,6 +3,7 @@ import { ArrowRight, GraduationCap, MapPin, Sparkles, Zap } from "lucide-react";
 import { Link } from "react-router-dom";
 import { SectionHeading, AnimatedCard } from "@/components/ui/animated-elements";
 import Layout from "@/components/Layout";
+import TechnicalSkills from "@/components/TechnicalSkills";
 
 const experience = [
   {
@@ -29,13 +30,6 @@ const experience = [
     company: "Freelance, Bahawalpur",
     description: "Created responsive websites with HTML, CSS, and JavaScript, turning design concepts into accessible interfaces for desktop, tablet, and mobile.",
   },
-];
-
-const techStack = [
-  { category: "Frontend", items: ["Angular", "React.js", "Next.js", "Ionic", "TypeScript", "JavaScript", "Tailwind CSS", "PrimeNG"] },
-  { category: "Backend", items: ["Node.js", "NestJS", "Express.js", "REST APIs", "Apollo GraphQL", "Authentication & RBAC"] },
-  { category: "Databases", items: ["MongoDB", "PostgreSQL", "Redis", "Supabase", "Prisma ORM"] },
-  { category: "Tools & Cloud", items: ["Git", "GitHub", "GitLab", "Docker", "Cloudinary", "Vercel", "Render"] },
 ];
 
 const education = [
@@ -177,27 +171,8 @@ const About = () => {
               title="Technologies"
               subtitle="Tools and frameworks I use to turn ideas into stable, responsive products."
             />
-            <div className="mb-16 grid grid-cols-1 gap-4 sm:grid-cols-2">
-              {techStack.map((cat, i) => (
-                <AnimatedCard key={cat.category} delay={i * 0.08} className="h-full">
-                  <div className="mb-4 flex items-center justify-between gap-3">
-                    <h3 className="font-display text-base font-semibold text-primary">{cat.category}</h3>
-                    <span className="rounded-full bg-primary/10 px-3 py-1 text-[11px] font-medium text-primary">
-                      {cat.items.length} items
-                    </span>
-                  </div>
-                  <div className="flex flex-wrap gap-2">
-                    {cat.items.map((item) => (
-                      <span
-                        key={item}
-                        className="rounded-xl border border-border/50 bg-surface-hover px-3 py-2 text-xs font-medium text-foreground"
-                      >
-                        {item}
-                      </span>
-                    ))}
-                  </div>
-                </AnimatedCard>
-              ))}
+            <div className="mb-16">
+              <TechnicalSkills />
             </div>
 
             <SectionHeading

@@ -4,17 +4,7 @@ import { ArrowRight, Code2, Sparkles, Zap, Star, ExternalLink, ArrowUpRight, Cal
 import { Link } from "react-router-dom";
 import { SectionHeading, AnimatedCard } from "@/components/ui/animated-elements";
 import Layout from "@/components/Layout";
-
-const skills = [
-  { name: "React.js", level: 90 },
-  { name: "Angular", level: 75 },
-  { name: "Node.js / Express.js", level: 85 },
-  { name: "NestJS", level: 78 },
-  { name: "MongoDB", level: 85 },
-  { name: "TypeScript", level: 80 },
-  { name: "Tailwind CSS", level: 90 },
-  { name: "Redux / Context API", level: 82 },
-];
+import TechnicalSkills from "@/components/TechnicalSkills";
 
 const featuredProjects = [
   {
@@ -188,34 +178,9 @@ const Index = () => {
           <SectionHeading
             badge="Skills"
             title="Technologies I Work With"
-            subtitle="Constantly evolving my toolkit to deliver polished, high-performance solutions"
           />
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 max-w-3xl mx-auto">
-            {skills.map((skill, i) => (
-              <motion.div
-                key={skill.name}
-                initial={{ opacity: 0, x: i % 2 === 0 ? -30 : 30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: i * 0.1 }}
-                className="glass-card p-4"
-              >
-                <div className="flex justify-between mb-2">
-                  <span className="text-sm font-medium">{skill.name}</span>
-                  <span className="text-sm text-primary">{skill.level}%</span>
-                </div>
-                <div className="h-2 bg-background rounded-full overflow-hidden">
-                  <motion.div
-                    initial={{ width: 0 }}
-                    whileInView={{ width: `${skill.level}%` }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 1, delay: 0.3 + i * 0.1 }}
-                    className="h-full rounded-full"
-                    style={{ background: "var(--gradient-primary)" }}
-                  />
-                </div>
-              </motion.div>
-            ))}
+          <div className="mx-auto max-w-5xl">
+            <TechnicalSkills />
           </div>
         </div>
       </section>

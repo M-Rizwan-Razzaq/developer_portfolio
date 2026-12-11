@@ -1,45 +1,60 @@
-import { Globe, Layout as LayoutIcon, Server, Palette, Zap, Code2, ArrowRight } from "lucide-react";
+import { Globe, Layout as LayoutIcon, Server, Smartphone, Plug, Database, ArrowRight } from "lucide-react";
 import { SectionHeading, AnimatedCard } from "@/components/ui/animated-elements";
 import Layout from "@/components/Layout";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 
+const engagements = [
+  {
+    title: "White-Label Development",
+    description: "I partner with agencies and consultancies to deliver client projects under their brand. I can work within your existing process, collaborate with your team, and provide a documented code handoff.",
+  },
+  {
+    title: "Contract Development",
+    description: "I take on scoped projects and ongoing engineering work, from launching a new product to integrating an API or extending an existing application.",
+  },
+  {
+    title: "Full-Time Engineering Roles",
+    description: "I’m open to full-time software engineering roles where I can contribute across frontend, backend, and data workflows and support products in production.",
+  },
+];
+
 const services = [
   {
     icon: Globe,
-    title: "Full Stack Web Development",
-    description: "End-to-end web application development from database design to frontend implementation.",
-    benefits: ["Scalable Architecture", "Clean Code", "Fast Delivery"],
+    title: "Full-Stack SaaS & Business Applications",
+    description: "Build web applications for business workflows such as workforce administration, payroll, and e-commerce, with organization-level permissions where needed.",
+    technologies: ["Multi-tenant SaaS", "RBAC", "Angular", "NestJS"],
   },
   {
     icon: LayoutIcon,
     title: "Frontend Development",
-    description: "Modern, responsive interfaces built with React, Next.js, and cutting-edge UI frameworks.",
-    benefits: ["Pixel Perfect", "Responsive Design", "Smooth Animations"],
+    description: "Build responsive dashboards, storefronts, and reusable interfaces that connect to your existing APIs.",
+    technologies: ["React", "Next.js", "Angular", "TypeScript", "Tailwind CSS"],
   },
   {
     icon: Server,
-    title: "Backend Development",
-    description: "Robust APIs and server-side solutions with Node.js, databases, and cloud services.",
-    benefits: ["REST & GraphQL", "Authentication", "Cloud Deployment"],
+    title: "Backend & API Development",
+    description: "Develop REST and GraphQL APIs with authentication and role-based permissions. Extend existing services and integrate them with web and mobile clients.",
+    technologies: ["Node.js", "NestJS", "Express.js", "Apollo GraphQL"],
   },
   {
-    icon: Palette,
-    title: "UI/UX Development",
-    description: "Converting designs into functional, accessible, and delightful user experiences.",
-    benefits: ["Accessibility", "Design Systems", "User Testing"],
+    icon: Database,
+    title: "Databases & Data Workflows",
+    description: "Design application data models, migrate and validate existing records, and add caching where it improves application performance.",
+    technologies: ["PostgreSQL", "Prisma ORM", "MongoDB", "Redis"],
   },
   {
-    icon: Zap,
-    title: "Website Optimization",
-    description: "Performance auditing and optimization for lightning-fast load times and SEO.",
-    benefits: ["Core Web Vitals", "SEO", "Image Optimization"],
+    icon: Smartphone,
+    title: "Cross-Platform Mobile Development",
+    description: "Build and extend mobile features using Ionic and Capacitor, connect apps to backend services, and support iOS and Android releases.",
+    technologies: ["Ionic", "Capacitor", "Xcode"],
   },
   {
-    icon: Code2,
-    title: "Custom Web Applications",
-    description: "Tailored software solutions built to solve your specific business challenges.",
-    benefits: ["Custom Solutions", "Integration", "Maintenance"],
+    icon: Plug,
+    title: "AI & Third-Party Integrations",
+    description: "Integrate OpenAI and third-party APIs for workflows such as assisted research, business data enrichment, and automated feedback.",
+    technologies: ["OpenAI API", "Data Enrichment APIs", "REST API Integration"],
   },
 ];
 
@@ -50,10 +65,20 @@ const Services = () => {
         <div className="container mx-auto px-4 sm:px-6">
           <SectionHeading
             badge="Services"
-            title="What I Offer"
-            subtitle="Professional services tailored to your needs"
+            title="Full-Stack Software Engineering"
+            subtitle="Web, SaaS, and mobile development for agencies, businesses, and product teams."
           />
 
+          <div className="mx-auto mb-12 max-w-6xl grid grid-cols-1 gap-5 sm:mb-16 lg:grid-cols-3">
+            {engagements.map((engagement, i) => (
+              <AnimatedCard key={engagement.title} delay={i * 0.08}>
+                <h2 className="mb-2 font-display text-lg font-semibold">{engagement.title}</h2>
+                <p className="text-sm leading-relaxed text-muted-foreground">{engagement.description}</p>
+              </AnimatedCard>
+            ))}
+          </div>
+
+          <h2 className="mb-6 text-center font-display text-2xl font-semibold">Development Services</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 max-w-6xl mx-auto">
             {services.map((service, i) => (
               <AnimatedCard key={service.title} delay={i * 0.08} className="group">
@@ -63,21 +88,20 @@ const Services = () => {
                 <h3 className="font-display font-semibold text-base sm:text-lg mb-2">{service.title}</h3>
                 <p className="text-sm text-muted-foreground mb-4 leading-relaxed">{service.description}</p>
                 <div className="flex flex-wrap gap-2">
-                  {service.benefits.map((b) => (
-                    <span key={b} className="text-xs px-2 py-1 rounded-md bg-secondary/10 text-secondary">{b}</span>
+                  {service.technologies.map((technology) => (
+                    <span key={technology} className="text-xs px-2 py-1 rounded-md bg-secondary/10 text-secondary">{technology}</span>
                   ))}
                 </div>
               </AnimatedCard>
             ))}
           </div>
 
-          {/* CTA */}
-          <div className="text-center mt-12 sm:mt-16">
-            <Link to="/contact">
-              <Button variant="accent" size="lg" className="w-full sm:w-auto">
-                Get Started <ArrowRight className="ml-1" size={16} />
-              </Button>
-            </Link>
+          <div className="mt-12 text-center sm:mt-16">
+            <Button asChild variant="accent" size="lg" className="w-full sm:w-auto">
+              <Link to="/contact">
+                Discuss a Project or Role <ArrowRight className="ml-1" size={16} />
+              </Link>
+            </Button>
           </div>
         </div>
       </section>

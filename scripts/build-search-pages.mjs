@@ -25,6 +25,7 @@ await Promise.all(pages.map(async ([path, title, description]) => {
       url,
       author: {
         "@type": "Person",
+        image: `${site}/rizwan.png`,
         name: "Muhammad Rizwan",
         jobTitle: "Full-Stack Software Engineer",
         url,

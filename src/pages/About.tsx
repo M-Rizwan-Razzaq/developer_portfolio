@@ -100,14 +100,14 @@ const About = () => {
                 <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,_hsl(var(--primary)/0.16),_transparent_34%),radial-gradient(circle_at_bottom_right,_hsl(var(--secondary)/0.12),_transparent_34%)]" />
                 <div className="relative p-6 sm:p-7">
                   <div className="flex items-start gap-4">
-                    {/* <div className="h-16 w-16 shrink-0 overflow-hidden rounded-2xl border border-border/60 bg-background shadow-lg shadow-primary/10">
+                    <div className="h-16 w-16 shrink-0 overflow-hidden rounded-2xl border border-border/60 bg-background shadow-lg shadow-primary/10">
                       <img
-                        src="/rizu"
+                        src="/rizwan-profile.png"
                         alt="Muhammad Rizwan"
                         className="h-full w-full object-cover"
                         loading="eager"
                       />
-                    </div> */}
+                    </div>
                     <div className="min-w-0">
                       <p className="text-xs uppercase tracking-[0.24em] text-muted-foreground">Profile</p>
                       <h2 className="mt-1 font-display text-2xl font-bold">Muhammad Rizwan</h2>

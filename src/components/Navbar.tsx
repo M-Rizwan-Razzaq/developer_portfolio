@@ -49,7 +49,7 @@ const Navbar = () => {
         <Link to="/" className="flex min-w-0 max-w-[calc(100%-7.5rem)] items-center gap-2 whitespace-nowrap sm:max-w-none sm:gap-3">
           <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full border border-border/60 bg-gradient-to-br from-primary/10 via-background to-secondary/10 p-[2px] shadow-lg shadow-primary/10 sm:h-12 sm:w-12">
             <img
-              src="/rizu"
+              src="/rizwan-icon.png"
               alt="Muhammad Rizwan"
               className="h-full w-full rounded-full object-cover object-[50%_20%]"
               loading="eager"

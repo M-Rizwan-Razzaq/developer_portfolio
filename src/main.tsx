@@ -1,4 +1,5 @@
 import { createRoot } from "react-dom/client";
+import { BrowserRouter } from "react-router-dom";
 import App from "./App.tsx";
 import "./index.css";
 import { ThemeProvider } from "./components/theme-provider";
@@ -13,6 +14,6 @@ if (storedTextTheme) {
 
 createRoot(document.getElementById("root")!).render(
   <ThemeProvider attribute="class" defaultTheme="dark" enableSystem storageKey="artisan-portfolio-theme">
-    <App />
+    <BrowserRouter><App /></BrowserRouter>
   </ThemeProvider>
 );

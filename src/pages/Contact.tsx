@@ -93,10 +93,10 @@ const Contact = () => {
     <Layout>
       <section className="pt-28 sm:pt-32 pb-16 sm:pb-24">
         <div className="container mx-auto px-4 sm:px-6">
-          <SectionHeading
+          <SectionHeading as="h1"
             badge="Contact"
-            title="Get In Touch"
-            subtitle="Have a project in mind? Let's discuss it."
+            title="Contact Muhammad Rizwan"
+            subtitle="Tell me about your project, agency partnership or full-time engineering role."
           />
 
           <div className="grid grid-cols-1 lg:grid-cols-5 gap-6 sm:gap-8 max-w-6xl mx-auto">

@@ -1,3 +1,4 @@
+import { serviceLinks } from "@/services";
 import { Globe, Layout as LayoutIcon, Server, Smartphone, Plug, Database, ArrowRight } from "lucide-react";
 import { SectionHeading, AnimatedCard } from "@/components/ui/animated-elements";
 import Layout from "@/components/Layout";
@@ -22,37 +23,37 @@ const engagements = [
 const services = [
   {
     icon: Globe,
-    title: "Full-Stack SaaS & Business Applications",
+    id: "saas",
     description: "Build web applications for business workflows such as workforce administration, payroll, and e-commerce, with organization-level permissions where needed.",
     technologies: ["Multi-tenant SaaS", "RBAC", "Angular", "NestJS"],
   },
   {
     icon: LayoutIcon,
-    title: "Frontend Development",
+    id: "frontend",
     description: "Build responsive dashboards, storefronts, and reusable interfaces that connect to your existing APIs.",
     technologies: ["React", "Next.js", "Angular", "TypeScript", "Tailwind CSS"],
   },
   {
     icon: Server,
-    title: "Backend & API Development",
+    id: "backend",
     description: "Develop REST and GraphQL APIs with authentication and role-based permissions. Extend existing services and integrate them with web and mobile clients.",
     technologies: ["Node.js", "NestJS", "Express.js", "Apollo GraphQL"],
   },
   {
     icon: Database,
-    title: "Databases & Data Workflows",
+    id: "data",
     description: "Design application data models, migrate and validate existing records, and add caching where it improves application performance.",
     technologies: ["PostgreSQL", "Prisma ORM", "MongoDB", "Redis"],
   },
   {
     icon: Smartphone,
-    title: "Cross-Platform Mobile Development",
+    id: "mobile",
     description: "Build and extend mobile features using Ionic and Capacitor, connect apps to backend services, and support iOS and Android releases.",
     technologies: ["Ionic", "Capacitor", "Xcode"],
   },
   {
     icon: Plug,
-    title: "AI & Third-Party Integrations",
+    id: "integrations",
     description: "Integrate OpenAI and third-party APIs for workflows such as assisted research, business data enrichment, and automated feedback.",
     technologies: ["OpenAI API", "Data Enrichment APIs", "REST API Integration"],
   },
@@ -63,10 +64,10 @@ const Services = () => {
     <Layout>
       <section className="pt-28 sm:pt-32 pb-16 sm:pb-24">
         <div className="container mx-auto px-4 sm:px-6">
-          <SectionHeading
+          <SectionHeading as="h1"
             badge="Services"
-            title="Full-Stack Software Engineering"
-            subtitle="Web, SaaS, and mobile development for agencies, businesses, and product teams."
+            title="Full-Stack Development Services"
+            subtitle="I build SaaS products, web apps and mobile apps for businesses and offer white-label development for agencies."
           />
 
           <div className="mx-auto mb-12 max-w-6xl grid grid-cols-1 gap-5 sm:mb-16 lg:grid-cols-3">
@@ -81,11 +82,11 @@ const Services = () => {
           <h2 className="mb-6 text-center font-display text-2xl font-semibold">Development Services</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 max-w-6xl mx-auto">
             {services.map((service, i) => (
-              <AnimatedCard key={service.title} delay={i * 0.08} className="group">
+              <AnimatedCard id={service.id} key={service.id} delay={i * 0.08} className="group scroll-mt-28 target:ring-2 target:ring-primary">
                 <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors">
                   <service.icon className="text-primary" size={24} />
                 </div>
-                <h3 className="font-display font-semibold text-base sm:text-lg mb-2">{service.title}</h3>
+                <h3 className="font-display font-semibold text-base sm:text-lg mb-2">{serviceLinks[service.id]}</h3>
                 <p className="text-sm text-muted-foreground mb-4 leading-relaxed">{service.description}</p>
                 <div className="flex flex-wrap gap-2">
                   {service.technologies.map((technology) => (

@@ -52,7 +52,7 @@ const Testimonials = () => {
     <Layout>
       <section className="pt-28 sm:pt-32 pb-16 sm:pb-24">
         <div className="container mx-auto px-4 sm:px-6">
-          <SectionHeading
+          <SectionHeading as="h1"
             badge="Testimonials"
             title="Client Feedback"
             subtitle="What people say about working with me"

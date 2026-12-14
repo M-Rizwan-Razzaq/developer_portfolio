@@ -1,3 +1,4 @@
+import { serviceLinks } from "@/services";
 import { Link } from "react-router-dom";
 import { Linkedin, Mail, Github, Twitter, Facebook, Instagram, ArrowUp } from "lucide-react";
 
@@ -20,7 +21,7 @@ const Footer = () => {
               Muhammad Rizwan
             </Link>
             <p className="mt-4 text-muted-foreground max-w-md text-sm leading-relaxed">
-              MERN stack developer and Software Engineering student focused on building clean, responsive web experiences.
+              Full-stack software engineer in Lahore, Pakistan, building web and mobile apps for businesses and agencies.
             </p>
             <div className="flex flex-wrap gap-3 mt-6">
               {socialLinks.map((item) => (
@@ -41,7 +42,7 @@ const Footer = () => {
           <div>
             <h4 className="font-display font-semibold text-sm mb-4">Pages</h4>
             <div className="flex flex-col gap-2">
-              {["About", "Projects", "Services", "Blog", "Contact"].map((item) => (
+              {["About", "Projects", "Services", "Blog", "Testimonials", "Contact"].map((item) => (
                 <Link
                   key={item}
                   to={`/${item.toLowerCase()}`}
@@ -56,10 +57,10 @@ const Footer = () => {
           <div>
             <h4 className="font-display font-semibold text-sm mb-4">Services</h4>
             <div className="flex flex-col gap-2">
-              {["Web Development", "Frontend Dev", "Backend Dev", "UI/UX Design", "Optimization"].map((item) => (
-                <span key={item} className="text-sm text-muted-foreground">
-                  {item}
-                </span>
+              {Object.entries(serviceLinks).map(([id, title]) => (
+                <Link key={id} to={`/services#${id}`} className="text-sm text-muted-foreground hover:text-foreground">
+                  {title}
+                </Link>
               ))}
             </div>
           </div>

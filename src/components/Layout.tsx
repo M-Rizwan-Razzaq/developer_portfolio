@@ -1,3 +1,4 @@
+import { Breadcrumbs } from "./Articles";
 import { ReactNode, useEffect } from "react";
 import { MessageCircle } from "lucide-react";
 import { useLocation } from "react-router-dom";
@@ -10,14 +11,23 @@ const Layout = ({ children }: { children: ReactNode }) => {
   const location = useLocation();
 
   useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [location.pathname]);
+    const target = document.getElementById(location.hash.slice(1));
+    if (target) target.scrollIntoView({ block: "start" });
+    else window.scrollTo(0, 0);
+  }, [location.pathname, location.hash, location.key]);
 
   return (
     <div className="min-h-screen bg-background mesh-bg">
       <ScrollProgress />
       <Navbar />
-      <main>{children}</main>
+      <main className="relative">
+        {location.pathname !== "/" && (
+          <div className="absolute inset-x-0 top-[5.5rem] z-10 container mx-auto px-4 sm:px-6">
+            <Breadcrumbs />
+          </div>
+        )}
+        {children}
+      </main>
       <Footer />
       <PortfolioChatbot />
       <a

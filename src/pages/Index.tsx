@@ -1,6 +1,7 @@
+import { ArticleCards } from "@/components/Articles";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Code2, Sparkles, Zap, Star, ExternalLink, ArrowUpRight, Calendar, Layers3, Globe2, WandSparkles } from "lucide-react";
+import { ArrowRight, Code2, Sparkles, Zap, Star, ExternalLink, ArrowUpRight, Layers3, Globe2, WandSparkles } from "lucide-react";
 import { Link } from "react-router-dom";
 import { SectionHeading, AnimatedCard } from "@/components/ui/animated-elements";
 import Layout from "@/components/Layout";
@@ -45,22 +46,6 @@ const testimonials = [
   },
 ];
 
-const blogPosts = [
-  {
-    title: "Building Scalable APIs with Node.js",
-    excerpt: "Learn best practices for designing and building production-ready APIs.",
-    date: "Mar 10, 2026",
-    tag: "Backend",
-    href: "https://medium.com/@muhammad.rizwan.razzaq56/building-scalable-apis-with-node-js-in-2026-b74669ce92c0",
-  },
-  {
-    title: "Modern React Patterns in 2026",
-    excerpt: "Exploring the latest patterns and best practices in React development.",
-    date: "Mar 5, 2026",
-    tag: "Frontend",
-  },
-];
-
 const Index = () => {
   return (
     <Layout>
@@ -102,7 +87,7 @@ const Index = () => {
                 transition={{ duration: 0.6, delay: 0.2 }}
                 className="mt-4 sm:mt-6 text-base sm:text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto lg:mx-0 leading-relaxed"
               >
-                Building fast, scalable, and modern web applications with React, Node.js, Angular, and MongoDB, focused on performance and great user experience.
+                I’m based in Lahore, Pakistan. I build SaaS platforms, online stores and business dashboards with React, Angular and Node.js.
               </motion.p>
 
               <motion.div
@@ -193,7 +178,7 @@ const Index = () => {
           <SectionHeading
             badge="Portfolio"
             title="Featured Projects"
-            subtitle="Some of my recent work that I'm proud of"
+            subtitle="Business websites built with React and Tailwind CSS."
           />
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
             {featuredProjects.map((project, i) => (
@@ -274,27 +259,8 @@ const Index = () => {
       <section className="py-16 sm:py-24">
         <div className="container mx-auto px-4 sm:px-6">
           <SectionHeading badge="Blog" title="Latest Articles" />
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6 max-w-4xl mx-auto">
-            {blogPosts.map((post, i) => (
-              <a
-                key={post.title}
-                href={post.href}
-                target={post.href ? "_blank" : undefined}
-                rel={post.href ? "noreferrer" : undefined}
-                className="block"
-              >
-                <AnimatedCard delay={i * 0.1} className="cursor-pointer">
-                  <span className="text-xs px-2 py-1 rounded-md bg-secondary/10 text-secondary">{post.tag}</span>
-                  <h3 className="font-display font-semibold mt-3 text-base sm:text-lg">{post.title}</h3>
-                  <p className="text-sm text-muted-foreground mt-2">{post.excerpt}</p>
-                  <div className="flex items-center gap-2 mt-4 text-xs text-muted-foreground">
-                    <Calendar size={12} />
-                    {post.date}
-                  </div>
-                </AnimatedCard>
-              </a>
-            ))}
-          </div>
+          <ArticleCards preview />
+          <Link className="block mt-8 text-center text-primary hover:underline" to="/blog">View all articles</Link>
         </div>
       </section>
 

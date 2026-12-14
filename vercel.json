@@ -2,6 +2,7 @@
   "routes": [
     { "handle": "filesystem" },
     { "src": "/(about|projects|services|blog|testimonials|contact)/?", "dest": "/$1/index.html" },
+    { "src": "/blog/([a-z0-9-]+)/?", "dest": "/blog/$1/index.html", "check": true },
     { "src": "/.*", "dest": "/404.html", "status": 404 }
   ]
 }

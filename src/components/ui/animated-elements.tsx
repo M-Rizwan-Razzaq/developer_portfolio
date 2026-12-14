@@ -2,13 +2,14 @@ import { motion } from "framer-motion";
 import { ReactNode } from "react";
 
 interface SectionHeadingProps {
+  as?: "h1" | "h2";
   badge?: string;
   title: string;
   subtitle?: string;
   gradient?: boolean;
 }
 
-export const SectionHeading = ({ badge, title, subtitle, gradient = true }: SectionHeadingProps) => (
+export const SectionHeading = ({ as: Heading = "h2", badge, title, subtitle, gradient = true }: SectionHeadingProps) => (
   <motion.div
     initial={{ opacity: 0, y: 30 }}
     whileInView={{ opacity: 1, y: 0 }}
@@ -21,9 +22,9 @@ export const SectionHeading = ({ badge, title, subtitle, gradient = true }: Sect
         {badge}
       </span>
     )}
-    <h2 className={`font-display text-3xl md:text-4xl font-bold ${gradient ? "gradient-text" : ""}`}>
+    <Heading className={`font-display text-3xl md:text-4xl font-bold ${gradient ? "gradient-text" : ""}`}>
       {title}
-    </h2>
+    </Heading>
     {subtitle && (
       <p className="mt-4 text-muted-foreground max-w-2xl mx-auto">{subtitle}</p>
     )}
@@ -31,13 +32,15 @@ export const SectionHeading = ({ badge, title, subtitle, gradient = true }: Sect
 );
 
 interface AnimatedCardProps {
+  id?: string;
   children: ReactNode;
   className?: string;
   delay?: number;
 }
 
-export const AnimatedCard = ({ children, className = "", delay = 0 }: AnimatedCardProps) => (
+export const AnimatedCard = ({ id, children, className = "", delay = 0 }: AnimatedCardProps) => (
   <motion.div
+    id={id}
     initial={{ opacity: 0, y: 30 }}
     whileInView={{ opacity: 1, y: 0 }}
     viewport={{ once: true }}

@@ -135,7 +135,7 @@ const Projects = () => {
     <Layout>
       <section className="pt-28 sm:pt-32 pb-16 sm:pb-24">
         <div className="container mx-auto px-4 sm:px-6">
-          <SectionHeading badge="Portfolio" title="My Projects" subtitle="A collection of work I'm proud of" />
+          <SectionHeading as="h1" badge="Portfolio" title="Web, SaaS & Mobile Projects" subtitle="Explore payroll software, B2B sales tools and online stores. Filter by technology or open a project for details." />
 
           {/* Filters */}
           <div className="flex flex-wrap gap-2 justify-center mb-10 sm:mb-12">
@@ -175,7 +175,7 @@ const Projects = () => {
                     <div className="h-44 overflow-hidden sm:h-48">
                       <img
                         src={project.image}
-                        alt=""
+                        alt={project.title}
                         className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                         loading="lazy"
                       />
